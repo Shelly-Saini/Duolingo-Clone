@@ -1,0 +1,285 @@
+:root {
+  /* Duolingo Accent Palette */
+  --duo-green: #58cc02;
+  --duo-green-shadow: #46a302;
+  --duo-green-light: #20380f;
+  --duo-green-accent: #89e219;
+
+  --duo-blue: #1cb0f6;
+  --duo-blue-shadow: #1899d6;
+  --duo-blue-light: #182e38;
+
+  --duo-yellow: #ffc800;
+  --duo-yellow-shadow: #e5b200;
+  --duo-yellow-light: #3d340b;
+
+  --duo-orange: #ff9600;
+  --duo-orange-shadow: #e58700;
+
+  --duo-red: #ff4b4b;
+  --duo-red-shadow: #ea2b2b;
+  --duo-red-light: #3d1517;
+
+  --duo-purple: #ce82ff;
+  --duo-purple-shadow: #a559d6;
+
+  /* Typography & Layout Spacing */
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --header-height: 64px;
+  --sidebar-width: 260px;
+  --max-content-width: 1080px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+}
+
+/* DARK THEME (Default) */
+:root,
+[data-theme="dark"] {
+  --bg-page: #131f24;
+  --bg-surface: #18272f;
+  --bg-card: #202f36;
+  --bg-card-hover: #263840;
+  --bg-elevated: #263840;
+  --border-color: #37464f;
+  --border-color-dark: #202f36;
+
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-main: #ffffff;
+
+  --input-bg: #18272f;
+  --input-border: #52636d;
+  --button-text: #ffffff;
+}
+
+/* LIGHT THEME */
+[data-theme="light"] {
+  --bg-page: #ffffff;
+  --bg-surface: #f7f7f7;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f0f0f0;
+  --bg-elevated: #ffffff;
+  --border-color: #e5e5e5;
+  --border-color-dark: #d5d5d5;
+
+  --text-primary: #3c3c3c;
+  --text-secondary: #777777;
+  --text-muted: #999999;
+  --text-main: #3c3c3c;
+
+  --input-bg: #ffffff;
+  --input-border: #d5d5d5;
+  --button-text: #3c3c3c;
+
+  --duo-green-light: #e2f7d3;
+  --duo-blue-light: #ddf4ff;
+  --duo-yellow-light: #fff8d6;
+  --duo-red-light: #ffdfe0;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: var(--font-family);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+input {
+  font-family: inherit;
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border: 2px solid var(--input-border);
+}
+
+input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Duolingo 3D Tactile Buttons */
+.duo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  border-radius: var(--radius-lg);
+  padding: 12px 24px;
+  font-size: 15px;
+  transition: filter 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+  position: relative;
+  outline: none;
+}
+
+.duo-button:focus-visible {
+  outline: 3px solid var(--duo-blue);
+  outline-offset: 2px;
+}
+
+.duo-button:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: none !important;
+}
+
+.duo-button-green {
+  background-color: var(--duo-green);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--duo-green-shadow);
+}
+.duo-button-green:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.duo-button-blue {
+  background-color: var(--duo-blue);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--duo-blue-shadow);
+}
+.duo-button-blue:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.duo-button-outline {
+  background-color: var(--bg-card);
+  color: var(--duo-blue);
+  border: 2px solid var(--border-color);
+  box-shadow: 0 4px 0 var(--border-color);
+}
+.duo-button-outline:hover:not(:disabled) {
+  background-color: var(--bg-card-hover);
+}
+
+.duo-button-danger {
+  background-color: var(--duo-red);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--duo-red-shadow);
+}
+
+.duo-button-gold {
+  background-color: var(--duo-yellow);
+  color: #131f24;
+  box-shadow: 0 4px 0 var(--duo-yellow-shadow);
+}
+
+.duo-button-disabled,
+.duo-button:disabled {
+  background-color: var(--border-color);
+  color: var(--text-muted);
+  box-shadow: 0 4px 0 var(--border-color-dark);
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Card Containers */
+.duo-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: 0 4px 0 var(--border-color-dark);
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.2s ease;
+}
+
+.duo-card-interactive:hover {
+  border-color: var(--duo-blue);
+  transform: translateY(-2px);
+  cursor: pointer;
+}
+
+/* Animations */
+@keyframes popIn {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-pop {
+  animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 960px) {
+  .duo-app-container {
+    flex-direction: column !important;
+  }
+
+  .duo-sidebar {
+    width: 100% !important;
+    min-height: auto !important;
+    border-right: none !important;
+    border-bottom: 2px solid var(--border-color) !important;
+    padding: 12px 16px !important;
+    position: relative !important;
+  }
+
+  .duo-sidebar nav {
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    padding-bottom: 4px;
+  }
+
+  .duo-sidebar nav a {
+    white-space: nowrap;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+  }
+
+  .main-grid-layout {
+    grid-template-columns: 1fr !important;
+  }
+}

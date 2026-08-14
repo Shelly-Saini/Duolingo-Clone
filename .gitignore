@@ -1,0 +1,24 @@
+# Dependencies & environments
+node_modules/
+backend/venv/
+
+# Next.js build outputs
+frontend/.next/
+frontend/out/
+
+# Python & SQLite artifacts
+__pycache__/
+*.pyc
+backend/duolingo.db
+*.sqlite
+*.db
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Operating System files
+.DS_Store
+Thumbs.db
+*.log

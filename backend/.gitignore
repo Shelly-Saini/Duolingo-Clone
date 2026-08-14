@@ -1,0 +1,19 @@
+# Python virtual environment & cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment variables
+.env
+.env.local
+
+# Testing & Pytest cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Database files (committing duolingo.db is optional for demo)
+*.bak
